@@ -1,6 +1,6 @@
 # 站点基础配置
 baseURL = 'https://ubeal.github.io/'
-title = '我的博客'
+title = 'Ubeal_Blogs'
 theme = 'PaperMod'
 
 # 中文内容
