@@ -4,7 +4,8 @@
    ============================================================ */
 
 body,
-body.list {
+body.list,
+[data-theme="dark"] body.list {
     background-image: url('/images/bg.jpg');
     background-size: cover;
     background-position: center;
@@ -14,7 +15,7 @@ body.list {
 
 /* 内容区域：半透明毛玻璃卡片 */
 .main {
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.62);
     backdrop-filter: blur(10px) saturate(1.2);
     -webkit-backdrop-filter: blur(10px) saturate(1.2);
     border-radius: var(--radius);
@@ -22,7 +23,7 @@ body.list {
 
 /* 首页文章卡片：半透明，让背景若隐若现 */
 .post-entry {
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.45);
 }
 
 /* 暗色主题适配 */
@@ -32,4 +33,104 @@ body.list {
 
 [data-theme="dark"] .post-entry {
     background: rgba(46, 46, 51, 0.6);
+}
+
+/* ============================================================
+   移动端适配：缩小字号，内容框留出屏幕边缘间隙
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    /* 内容框不贴满屏幕，左右留白，露出背景图 */
+    .main {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    /* 标题字号缩小 */
+    .post-title,
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .first-entry .entry-header h1 {
+        font-size: 24px;
+    }
+
+    .entry-header h2 {
+        font-size: 20px;
+    }
+}
+
+/* ============================================================
+   手机端适配：缩小字号、内容框两侧留白
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    /* 内容框与屏幕边缘留出空隙，不再横向撑满 */
+    .main {
+        margin-inline: 10px;
+        padding-inline: 16px;
+        border-radius: 12px;
+    }
+
+    /* 缩小标题字号 */
+    .post-title,
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .entry-header h2 {
+        font-size: 20px;
+    }
+
+    .md-content h1 {
+        font-size: 28px;
+    }
+
+    .md-content h2 {
+        font-size: 24px;
+    }
+
+    .md-content h3 {
+        font-size: 19px;
+    }
+}
+
+/* ============================================================
+   移动端优化：缩小字号 + 内容区左右留白
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    /* 内容毛玻璃卡片：左右留白，不再贴满屏幕 */
+    .main {
+        margin-inline: 12px;
+        padding: 16px;
+    }
+
+    /* 标题字号适配小屏 */
+    .post-title,
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .md-content h1 {
+        font-size: 30px;
+    }
+
+    .md-content h2 {
+        font-size: 24px;
+    }
+
+    .md-content h3 {
+        font-size: 20px;
+    }
 }
