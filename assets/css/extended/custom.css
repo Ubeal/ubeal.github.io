@@ -3,7 +3,8 @@
    背景图路径：static/images/bg.jpg （对应网址 /images/bg.jpg）
    ============================================================ */
 
-body {
+body,
+body.list {
     background-image: url('/images/bg.jpg');
     background-size: cover;
     background-position: center;
