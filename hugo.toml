@@ -1,0 +1,110 @@
+# 站点基础配置
+baseURL = 'https://ubeal.github.io/'
+title = '我的博客'
+theme = 'PaperMod'
+
+# 中文内容
+defaultContentLanguage = 'zh-cn'
+locale = 'zh-cn'
+hasCJKLanguage = true
+
+# 每页显示文章数
+paginate = 8
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+# 压缩输出
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+# 输出格式：HTML + RSS + JSON（JSON 用于搜索）
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# 分类体系
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+  series = 'series'
+
+# ===== 主题参数（PaperMod）=====
+[params]
+  env = 'production'
+  title = '我的博客'
+  description = '记录技术与生活'
+  keywords = ['博客', '技术', '随笔']
+  author = 'Ubeal'
+  # 默认跟随系统，可在 auto / light / dark 之间切换
+  defaultTheme = 'auto'
+  disableThemeToggle = false
+
+  # 首页信息卡片（显示在文章列表上方）
+  [params.homeInfoParams]
+    Title = '你好，欢迎 👋'
+    Content = '这是我的个人主页，记录技术、学习与生活的点滴。'
+
+  # 显示选项
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = false
+  ShowToc = true
+  TocOpen = false
+  UseHugoToc = true
+  disableSpecial1stPost = false
+  disableScrollToTop = false
+  hidemeta = false
+  hideSummary = false
+  hideFooter = false
+
+  # 日期格式（中文风格）
+  DateFormat = '2006年1月2日'
+
+  # 资源：图标等
+  [params.assets]
+    disableHLJS = true # 使用主题内置的 Chroma 代码高亮
+    # favicon = '<link / abs url>'
+    # favicon16x16 = '<link / abs url>'
+    # favicon32x32 = '<link / abs url>'
+    # apple_touch_icon = '<link / abs url>'
+
+  # 社交图标（图标名参考 https://github.com/adityatelange/hugo-PaperMod/wiki/Icons）
+  # [params.socialIcons]
+  #   - name: 'github'
+  #     url: 'https://github.com/Ubeal'
+  #   - name: 'email'
+  #     url: 'mailto:you@example.com'
+
+# ===== 导航菜单 =====
+[menu]
+  [[menu.main]]
+    identifier = 'archives'
+    name = '归档'
+    url = '/archives/'
+    weight = 10
+
+  [[menu.main]]
+    identifier = 'tags'
+    name = '标签'
+    url = '/tags/'
+    weight = 20
+
+  [[menu.main]]
+    identifier = 'search'
+    name = '搜索'
+    url = '/search/'
+    weight = 30
+
+  [[menu.main]]
+    identifier = 'about'
+    name = '关于'
+    url = '/about/'
+    weight = 40
