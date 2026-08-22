@@ -34,8 +34,8 @@ buildExpired = false
 # ===== 主题参数（PaperMod）=====
 [params]
   env = 'production'
-  title = '我的博客'
-  description = '记录技术与生活'
+  title = 'a page by ubeal'
+  description = '随意记录'
   keywords = ['博客', '技术', '随笔']
   author = 'Ubeal'
   # 默认跟随系统，可在 auto / light / dark 之间切换
@@ -45,7 +45,7 @@ buildExpired = false
   # 首页信息卡片（显示在文章列表上方）
   [params.homeInfoParams]
     Title = '你好，欢迎 👋'
-    Content = '这是我的个人主页，记录技术、学习与生活的点滴。'
+    Content = '这是ubeal的个人主页。About coding, music and whatever.'
 
   # 显示选项
   ShowReadingTime = true

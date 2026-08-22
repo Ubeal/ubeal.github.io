@@ -2,7 +2,7 @@
 title = '你好，世界'
 date = '2026-08-22T23:30:00+08:00'
 lastmod = '2026-08-22T23:30:00+08:00'
-draft = false
+draft = true
 summary = '我的第一篇博客，记录这个个人主页的诞生。'
 description = '第一篇博客：记录个人主页的搭建过程。'
 tags = ['随笔']
