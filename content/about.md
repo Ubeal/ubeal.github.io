@@ -9,7 +9,7 @@ ShowBreadCrumbs = true
 
 # 你好，我是 …
 
-这是ubeal的个人主页。
+这是ubeal的个人主页。ubeal是一个普通学生，ubeal很喜欢ubel，所以给自己取了这个名字。
 
 ## 关于本站
 
@@ -18,6 +18,4 @@ ShowBreadCrumbs = true
 ## 联系方式
 
 - GitHub：[Ubeal](https://github.com/Ubeal)
-- 邮箱：
-
-> 把上面的占位信息替换成你自己的即可。
+- WeChat：keyframe_d4v1d_5
