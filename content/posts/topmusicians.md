@@ -9,10 +9,10 @@ tags = []
 categories = []
 series = []
 # 封面图（可选）
-# cover:
-#   image: ''
-#   alt: ''
-#   caption: ''
+[cover]
+    image = '/images/beatles.jpg'
+    alt = 'beatles'
+    caption = '披头士乐队经典照片'
 +++
 
 # 影响我的十位音乐人（从后到前）

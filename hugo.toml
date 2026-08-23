@@ -4,7 +4,7 @@ title = 'Ubeal_Blogs'
 theme = 'PaperMod'
 
 # 中文内容
-defaultContentLanguage = 'zh-cn'
+defaultContentLanguage = 'zh'
 locale = 'zh-cn'
 hasCJKLanguage = true
 
@@ -42,14 +42,9 @@ buildExpired = false
   defaultTheme = 'auto'
   disableThemeToggle = false
 
-  # 首页信息卡片（显示在文章列表上方）
-  [params.homeInfoParams]
-    Title = '你好，欢迎 👋'
-    Content = '这是ubeal的个人主页。About coding, music and whatever.'
-
   # 显示选项
   ShowReadingTime = true
-  ShowShareButtons = true
+  ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
@@ -67,6 +62,11 @@ buildExpired = false
 
   # 日期格式（中文风格）
   DateFormat = '2006年1月2日'
+
+  # 首页信息卡片（显示在文章列表上方）
+  [params.homeInfoParams]
+    Title = '你好，欢迎 👋'
+    Content = '这是ubeal的个人主页。About coding, music and whatever.'
 
   # 资源：图标等
   [params.assets]

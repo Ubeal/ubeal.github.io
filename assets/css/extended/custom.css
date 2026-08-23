@@ -134,3 +134,213 @@ body.list,
         font-size: 20px;
     }
 }
+
+/* ============================================================
+   侧边栏目录（Table of Contents）
+   窄屏：折叠抽屉；宽屏：独立毛玻璃卡片
+   ============================================================ */
+
+/* 文章页：让 .main 透明，毛玻璃转移到文章卡片上。
+   否则 .main 上的 backdrop-filter 会使 fixed 定位的目录元素
+   相对 .main 而非视口定位，导致抽屉残留、按钮错位。 */
+.main:has(.post-layout) {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+}
+
+.post-layout {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 文章正文：独立毛玻璃卡片（窄屏 + 宽屏统一） */
+.post-layout .post-single {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border-radius: var(--radius);
+    padding: var(--gap);
+}
+
+[data-theme="dark"] .post-layout .post-single {
+    background: rgba(29, 30, 32, 0.78);
+}
+
+/* 窄屏悬浮「目录」按钮（贴右侧壁，不随滚动移动） */
+.toc-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 120px;
+    z-index: 160;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .toc-toggle {
+    color: var(--primary);
+    background: rgba(29, 30, 32, 0.72);
+}
+
+/* 遮罩 */
+.toc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.toc-overlay[hidden] {
+    display: none;
+}
+
+/* 窄屏抽屉（默认收起，从右侧滑入） */
+.toc-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 200;
+    width: 300px;
+    max-width: 82vw;
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.toc-sidebar.open {
+    transform: translateX(0);
+}
+
+[data-theme="dark"] .toc-sidebar {
+    background: rgba(29, 30, 32, 0.94);
+}
+
+.toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.toc-sidebar .toc-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.toc-close {
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--secondary);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.toc-close:hover {
+    color: var(--primary);
+    background: var(--code-bg);
+}
+
+.toc-sidebar .toc-body ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.toc-sidebar .toc-body ul ul {
+    padding-left: 16px;
+}
+
+.toc-sidebar .toc-body li {
+    margin: 6px 0;
+}
+
+.toc-sidebar .toc-body a {
+    color: var(--secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.toc-sidebar .toc-body a:hover {
+    color: var(--primary);
+}
+
+/* 宽屏：双列布局，正文与目录均为独立毛玻璃卡片 */
+@media screen and (min-width: 1100px) {
+    .main:has(.post-layout) {
+        max-width: calc(var(--main-width) + var(--gap) * 2 + 260px + 32px);
+    }
+
+    .post-layout {
+        flex-direction: row;
+        gap: 32px;
+        align-items: flex-start;
+    }
+
+    .post-layout .post-single {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* 隐藏悬浮按钮、遮罩、关闭按钮 */
+    .toc-toggle,
+    .toc-overlay,
+    .toc-close {
+        display: none;
+    }
+
+    /* 目录：独立毛玻璃卡片，与正文分开，吸顶且顶边对齐 */
+    .toc-sidebar {
+        position: sticky;
+        top: calc(var(--header-height) + var(--gap));
+        z-index: auto;
+        width: auto;
+        max-width: none;
+        height: auto;
+        flex: 0 0 260px;
+        max-height: calc(100vh - var(--header-height) - var(--gap) * 2);
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(10px) saturate(1.2);
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transform: none;
+        transition: none;
+        overflow-y: auto;
+    }
+
+    [data-theme="dark"] .toc-sidebar {
+        background: rgba(29, 30, 32, 0.78);
+    }
+
+    .toc-head {
+        margin-bottom: 12px;
+    }
+}

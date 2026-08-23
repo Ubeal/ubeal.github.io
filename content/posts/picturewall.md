@@ -19,6 +19,8 @@ series = []
 
 ![bg](/images/bg.jpg)
 
+图1：本站的背景图
+
 ![260823ubel](/images/260823ubel.jpg)
 
 >*尤贝尔美丽伟大无需多言！*🥰🥰🥰
